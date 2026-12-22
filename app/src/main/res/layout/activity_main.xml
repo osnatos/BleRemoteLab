@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvTargetInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Цель: TI CC2340R5 [84:72:93:F3:D2:C4]"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            android:paddingBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Состояние: Ожидание"
+            android:textSize="14sp"
+            android:padding="8dp"
+            android:background="#EEEEEE" />
+
+        <!-- Выбор тестового 2-байтного пакета -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="1. Команда (2 байта):"
+            android:textStyle="bold"
+            android:paddingTop="12dp" />
+
+        <RadioGroup
+            android:id="@+id/rgPayload"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbMuteLg"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="MUTE LG (04 09)" />
+
+            <RadioButton
+                android:id="@+id/rbEscHot"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="ESC HOT (FE 0C)" />
+        </RadioGroup>
+
+        <!-- Пауза после CONNECTED перед writeCharacteristic -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="2. Пауза после CONNECTED перед Write:"
+            android:textStyle="bold"
+            android:paddingTop="10dp" />
+
+        <RadioGroup
+            android:id="@+id/rgStabilization"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbStab0"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="0 мс" />
+
+            <RadioButton
+                android:id="@+id/rbStab30"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="30 мс" />
+
+            <RadioButton
+                android:id="@+id/rbStab300"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="300 мс" />
+        </RadioGroup>
+
+        <!-- Расчётное время ΔT от writeCharacteristic до disconnect -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="3. Окно ΔT от Write до Disconnect:"
+            android:textStyle="bold"
+            android:paddingTop="10dp" />
+
+        <RadioGroup
+            android:id="@+id/rgDisconnectDelay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbDisc250"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="250 мс" />
+
+            <RadioButton
+                android:id="@+id/rbDisc400"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="400 мс" />
+
+            <RadioButton
+                android:id="@+id/rbDisc550"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="550 мс" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btnRunSingleShot"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"
+            android:text="ВЫСТРЕЛ 2 БАЙТА (Connect → Write → Disconnect)" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Таймлайн последнего цикла (для EnergyTrace):"
+            android:textStyle="bold"
+            android:paddingTop="16dp"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tvReport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textSize="13sp"
+            android:padding="10dp"
+            android:background="#F5F5F5"
+            android:text="Нажмите кнопку для запуска теста..." />
+
+    </LinearLayout>
+</ScrollView>
